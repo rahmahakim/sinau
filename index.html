@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinau</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#18352b;font:16px system-ui,sans-serif}main{max-width:640px;margin:8vh auto;padding:24px}section{background:white;border:1px solid #dce6df;border-radius:20px;padding:28px;margin:16px 0}h1{font-size:48px;letter-spacing:-3px;margin:0}h2{margin-top:0}label{display:block;margin:16px 0 6px}input,button{font:inherit;width:100%;padding:13px;border-radius:10px;border:1px solid #aabdb2}button{background:#205e48;color:white;cursor:pointer;margin-top:12px}button.secondary{background:white;color:#205e48}button:disabled{opacity:.6}small,p{line-height:1.6}#status{white-space:pre-wrap;color:#805020}article{padding:14px 0;border-bottom:1px solid #dce6df}[hidden]{display:none!important}fieldset{min-width:0;margin:0}fieldset label{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dce6df;border-radius:10px;cursor:pointer}fieldset label:has(input:checked){background:#e5f2e9;border-color:#205e48}fieldset input{flex-shrink:0;accent-color:#205e48}button{min-height:48px}button:focus-visible,input:focus-visible{outline:3px solid #659c80;outline-offset:2px}legend{font-weight:600;overflow-wrap:anywhere} @media(max-width:600px){main{margin:0 auto;padding:16px}section{padding:18px;border-radius:16px}h1{font-size:40px}} .subcard{background:#fff;border:1px solid #dce6df;border-radius:16px;padding:16px;margin:12px 0}.subcard h3,.subcard h4{margin:0 0 8px}.chart-scroll{overflow-x:auto}.chart-scroll svg{display:block;max-width:none} .feedback-box{margin:10px 0 4px;padding:10px 12px;background:#f7faf8;border:1px solid #dce6df;border-radius:10px;font-size:14px}.feedback-box summary{cursor:pointer;color:#205e48;font-weight:600;min-height:32px;padding:6px 0}.feedback-box select,.feedback-box textarea,#feedback select,#feedback textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #aabdb2;border-radius:8px;background:white;color:#18352b}.feedback-box textarea,#feedback textarea{resize:vertical;margin-top:8px}.feedback-box button{font-size:14px}.feedback-meta{color:#52665b;font-size:13px}.feedback-prompt{white-space:pre-wrap;overflow-wrap:anywhere}.feedback-actions{display:flex;gap:8px;flex-wrap:wrap}.feedback-actions button{flex:1;min-width:120px;font-size:14px}#feedback article{padding:12px;margin:10px 0;border:1px solid #dce6df;border-radius:12px}.feedback-message{font-size:13px;color:#52665b;min-height:18px} .draft-panel{position:sticky;top:0;z-index:2;background:#f7faf8;border:1px solid #dce6df;border-radius:12px;padding:10px 12px;margin-bottom:12px}.draft-panel progress{display:block;width:100%;height:9px;margin:8px 0;accent-color:#205e48}.draft-indicator{font-size:13px;margin:0;color:#52665b}.draft-panel button{font-size:13px;min-height:36px;padding:8px;margin-top:6px} #role-switch{display:flex;gap:8px;margin:0 0 16px}#role-switch button{flex:1;margin-top:0;font-size:14px}#role-switch button[aria-pressed=true]{background:#205e48;color:white}#role-switch button[aria-pressed=false]{background:white;color:#205e48}</style></head><body><main><h1>sinau.</h1><p>Belajar sedikit, bertumbuh setiap hari.</p><p id="status" role="status" aria-live="polite">Memuat...</p><button id="retry-session" class="secondary" type="button" hidden onclick="location.reload()">Coba muat ulang</button><section id="login" hidden><h2>Selamat datang!</h2><form id="student"><label for="username">Username</label><input id="username" autocomplete="username" required pattern="[A-Za-z0-9._\-]+"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button>Mulai belajar</button></form><button id="google" class="secondary">Masuk dengan Google · Orang tua / admin</button></section><section id="dashboard" hidden><h2 id="greeting"></h2><p id="role"></p><nav id="role-switch" aria-label="Pilih dashboard" hidden><button id="parent-view" class="secondary" type="button" aria-pressed="true">Orang tua</button><button id="admin-view" class="secondary" type="button" aria-pressed="false">Admin aplikasi</button></nav><div id="progress"></div><button id="start" hidden>Mulai / lanjutkan misi hari ini</button><div id="quiz"></div><div id="feedback" hidden></div><button id="logout" class="secondary">Keluar</button></section><small>Sinau v1.4 · Learning Edition</small></main><script>setTimeout(()=>{const s=document.getElementById('status');if(s.textContent==='Memuat...'){s.textContent='Sinau belum berhasil dimuat. Periksa koneksi atau coba lagi.';document.getElementById('retry-session').hidden=false;}},18000);</script><script type="module">
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#18352b;font:16px system-ui,sans-serif}main{max-width:640px;margin:8vh auto;padding:24px}section{background:white;border:1px solid #dce6df;border-radius:20px;padding:28px;margin:16px 0}h1{font-size:48px;letter-spacing:-3px;margin:0}h2{margin-top:0}label{display:block;margin:16px 0 6px}input,button{font:inherit;width:100%;padding:13px;border-radius:10px;border:1px solid #aabdb2}button{background:#205e48;color:white;cursor:pointer;margin-top:12px}button.secondary{background:white;color:#205e48}button:disabled{opacity:.6}small,p{line-height:1.6}#status{white-space:pre-wrap;color:#805020}article{padding:14px 0;border-bottom:1px solid #dce6df}[hidden]{display:none!important}fieldset{min-width:0;margin:0}fieldset label{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dce6df;border-radius:10px;cursor:pointer}fieldset label:has(input:checked){background:#e5f2e9;border-color:#205e48}fieldset input{flex-shrink:0;accent-color:#205e48}button{min-height:48px}button:focus-visible,input:focus-visible{outline:3px solid #659c80;outline-offset:2px}legend{font-weight:600;overflow-wrap:anywhere} @media(max-width:600px){main{margin:0 auto;padding:16px}section{padding:18px;border-radius:16px}h1{font-size:40px}} .subcard{background:#fff;border:1px solid #dce6df;border-radius:16px;padding:16px;margin:12px 0}.subcard h3,.subcard h4{margin:0 0 8px}.chart-scroll{overflow-x:auto}.chart-scroll svg{display:block;max-width:none} .feedback-box{margin:10px 0 4px;padding:10px 12px;background:#f7faf8;border:1px solid #dce6df;border-radius:10px;font-size:14px}.feedback-box summary{cursor:pointer;color:#205e48;font-weight:600;min-height:32px;padding:6px 0}.feedback-box select,.feedback-box textarea,#feedback select,#feedback textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #aabdb2;border-radius:8px;background:white;color:#18352b}.feedback-box textarea,#feedback textarea{resize:vertical;margin-top:8px}.feedback-box button{font-size:14px}.feedback-meta{color:#52665b;font-size:13px}.feedback-prompt{white-space:pre-wrap;overflow-wrap:anywhere}.feedback-actions{display:flex;gap:8px;flex-wrap:wrap}.feedback-actions button{flex:1;min-width:120px;font-size:14px}#feedback article{padding:12px;margin:10px 0;border:1px solid #dce6df;border-radius:12px}.feedback-message{font-size:13px;color:#52665b;min-height:18px} .draft-panel{position:sticky;top:0;z-index:2;background:#f7faf8;border:1px solid #dce6df;border-radius:12px;padding:10px 12px;margin-bottom:12px}.draft-panel progress{display:block;width:100%;height:9px;margin:8px 0;accent-color:#205e48}.draft-indicator{font-size:13px;margin:0;color:#52665b}.draft-panel button{font-size:13px;min-height:36px;padding:8px;margin-top:6px} #role-switch{display:flex;gap:8px;margin:0 0 16px}#role-switch button{flex:1;margin-top:0;font-size:14px}#role-switch button[aria-pressed=true]{background:#205e48;color:white}#role-switch button[aria-pressed=false]{background:white;color:#205e48} #role-switch{flex-wrap:wrap}#role-switch button{min-width:100px}#settings select{width:100%;font:inherit;border:1px solid #aabdb2;border-radius:10px;padding:12px;background:white;color:#18352b}#settings .subcard{margin:12px 0}#settings summary{cursor:pointer;font-weight:600;padding:8px 0}#settings .muted{font-size:13px;color:#52665b}#settings .danger{color:#8b4637;border-color:#b38071;background:white}#settings input{min-width:0}#settings .actions{display:flex;gap:8px;flex-wrap:wrap}#settings .actions button{flex:1}#settings .form-msg{color:#805020;font-size:14px;min-height:18px}</style></head><body><main><h1>sinau.</h1><p>Belajar sedikit, bertumbuh setiap hari.</p><p id="status" role="status" aria-live="polite">Memuat...</p><button id="retry-session" class="secondary" type="button" hidden onclick="location.reload()">Coba muat ulang</button><section id="login" hidden><h2>Selamat datang!</h2><form id="student"><label for="username">Username</label><input id="username" autocomplete="username" required pattern="[A-Za-z0-9._\-]+"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button>Mulai belajar</button></form><button id="google" class="secondary">Masuk dengan Google · Orang tua / admin</button></section><section id="dashboard" hidden><h2 id="greeting"></h2><p id="role"></p><nav id="role-switch" aria-label="Pilih dashboard" hidden><button id="parent-view" class="secondary" type="button" aria-pressed="true">Orang tua</button><button id="settings-view" class="secondary" type="button" aria-pressed="false">Pengaturan keluarga</button><button id="admin-view" class="secondary" type="button" aria-pressed="false" hidden>Admin aplikasi</button></nav><div id="progress"></div><button id="start" hidden>Mulai / lanjutkan misi hari ini</button><div id="quiz"></div><div id="feedback" hidden></div><div id="settings" hidden></div><button id="logout" class="secondary">Keluar</button></section><small>Sinau v1.5 · Learning Edition</small></main><script>setTimeout(()=>{const s=document.getElementById('status');if(s.textContent==='Memuat...'){s.textContent='Sinau belum berhasil dimuat. Periksa koneksi atau coba lagi.';document.getElementById('retry-session').hidden=false;}},18000);</script><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm';
 const db=createClient('https://lkejrvuenrsvjrmfzozk.supabase.co','sb_publishable_so0ItMe7sm9o28q83b-ozg_rciQZXrG');
 const el=id=>document.getElementById(id);
@@ -11,21 +11,21 @@ const withDeadline=async(task,label,ms=15000)=>{
 };
 let seq=0,currentUser=undefined,active=null,viewState='loading',currentProfile=null,canAdmin=false,currentView=null;
 async function switchDashboard(mode){
- if(!currentUser||!canAdmin||currentProfile?.role!=='parent'||!['parent','admin'].includes(mode)||mode===currentView)return;
+ if(!currentUser||currentProfile?.role!=='parent'||!['parent','admin','settings'].includes(mode)||(mode==='admin'&&!canAdmin)||mode===currentView)return;
  currentView=mode;const n=++seq;viewState='loading';
- el('parent-view').setAttribute('aria-pressed',String(mode==='parent'));el('admin-view').setAttribute('aria-pressed',String(mode==='admin'));
- el('progress').replaceChildren();el('progress').hidden=mode==='admin';el('quiz').replaceChildren();el('feedback').replaceChildren();el('feedback').hidden=true;el('start').hidden=true;
- el('role').textContent=mode==='admin'?'Admin aplikasi · Kualitas soal':'Dashboard orang tua';status('Memuat dashboard...');
- try{if(mode==='admin')await loadFeedback(n);else await loadProgress('parent',n);if(n!==seq)return;viewState='ready';status('');}
+ for(const [key,id] of [['parent','parent-view'],['admin','admin-view'],['settings','settings-view']])el(id).setAttribute('aria-pressed',String(mode===key));
+ el('progress').replaceChildren();el('progress').hidden=mode!=='parent';el('quiz').replaceChildren();el('feedback').replaceChildren();el('feedback').hidden=true;el('settings').replaceChildren();el('settings').hidden=true;el('start').hidden=true;
+ el('role').textContent=mode==='admin'?'Admin aplikasi · Kualitas soal':mode==='settings'?'Pengaturan keluarga':'Dashboard orang tua';status('Memuat dashboard...');
+ try{if(mode==='admin')await loadFeedback(n);else if(mode==='settings')await loadSettings(n);else await loadProgress('parent',n);if(n!==seq)return;viewState='ready';status('');}
  catch{if(n===seq){viewState='error';status('Gagal memuat dashboard. Coba lagi.',true);}}
 }
-el('parent-view').onclick=()=>switchDashboard('parent');el('admin-view').onclick=()=>switchDashboard('admin');
+el('parent-view').onclick=()=>switchDashboard('parent');el('admin-view').onclick=()=>switchDashboard('admin');el('settings-view').onclick=()=>switchDashboard('settings');
 async function render(session){
  const uid=session?.user?.id??null;
  // Repeated auth events from focus/token refresh must not clear an active quiz.
  if(currentUser===uid&&(viewState!=='error'||active))return;
  currentUser=uid;active=null;currentProfile=null;canAdmin=false;currentView=null;viewState='loading';const n=++seq;
- el('role-switch').hidden=true;el('progress').hidden=false;el('parent-view').setAttribute('aria-pressed','true');el('admin-view').setAttribute('aria-pressed','false');
+ el('role-switch').hidden=true;el('admin-view').hidden=true;el('progress').hidden=false;el('settings').replaceChildren();el('settings').hidden=true;el('parent-view').setAttribute('aria-pressed','true');el('admin-view').setAttribute('aria-pressed','false');el('settings-view').setAttribute('aria-pressed','false');
  el('start').disabled=false;el('start').textContent='Mulai / lanjutkan misi hari ini';el('start').hidden=true;
  el('quiz').replaceChildren();el('feedback').replaceChildren();el('feedback').hidden=true;
  el('login').hidden=!!session;el('dashboard').hidden=!session;el('progress').replaceChildren();
@@ -46,12 +46,12 @@ async function render(session){
   el('greeting').textContent=p?'Halo, '+p.display_name:'Halo, Administrator';
   currentView=p?.role==='student'?'student':p?.role==='parent'?'parent':'admin';
   el('role').textContent=currentView==='parent'?'Dashboard orang tua':currentView==='student'?'Dashboard belajar':'Admin aplikasi · Kualitas soal';
-  el('role-switch').hidden=!(canAdmin&&p?.role==='parent');
+  el('role-switch').hidden=p?.role!=='parent';el('admin-view').hidden=!(canAdmin&&p?.role==='parent');
   status('Memuat dashboard...');
   if(currentView==='admin'){el('progress').hidden=true;await loadFeedback(n);}
   else await loadProgress(p.role,n);
   if(n!==seq)return;
-  el('start').hidden=currentView!=='student';
+  if(currentView!=='student')el('start').hidden=true;
   if(roleCheckFailed){viewState='ready';status('Dashboard keluarga siap. Izin admin belum berhasil diperiksa; muat ulang jika diperlukan.',true);return;}
   if(n!==seq)return;viewState='ready';status('');
  }catch(err){
@@ -230,7 +230,7 @@ async function loadProgress(role,n){
  if(result.error||!Array.isArray(result.data))throw result.error||new Error('Invalid progress response');
  const root=el('progress');root.replaceChildren();
  const node=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e;};
- if(!result.data.length){root.append(node('p','Belum ada data belajar.'));return;}
+ if(!result.data.length){if(role==='student'){el('start').hidden=true;root.append(node('p','Profil belajar tidak aktif. Hubungi orang tua.'));}else root.append(node('p','Belum ada profil anak aktif. Buka Pengaturan keluarga untuk menambah atau mengaktifkan anak.'));return;}
  for(const d of result.data){
   const today=d.days.find(x=>x.learning_date===d.today);
   const label=d.resume?'Lanjutkan latihan':!today?'Mulai latihan hari ini':Number(today.score)<Number(d.target)?'Latihan perbaikan':'Latihan ulang';
@@ -238,7 +238,7 @@ async function loadProgress(role,n){
   panel.append(node('h3',role==='parent'?d.name+' · Kelas '+d.grade:'Progres belajar'),drawProgress(d,role),node('h4','Status hari ini'),node('p',today?'Nilai terbaik: '+Number(today.score).toFixed(1)+'%':'Belum ada hasil · '+d.count+' soal'),node('p','Target nilai: '+Number(d.target)+'%'));
   if(d.resume)panel.append(node('p','Ada sesi latihan yang belum selesai.'));
   root.append(panel);
-  if(role==='student')el('start').textContent=label;
+  if(!d.can_start)panel.append(node('p','Bank soal kelas ini belum tersedia.'));if(role==='student'){el('start').textContent=label;el('start').hidden=!d.can_start;}
  }
 }
 
@@ -292,6 +292,88 @@ async function loadFeedback(n,filter='active'){
 }
 
 
+
+// Family settings are separate from application-admin QA. All writes are authorized on the server.
+const familyView=n=>n===seq&&currentView==='settings'&&currentProfile?.role==='parent';
+function settingsInput(form,label,type='text',value=''){
+ const l=feedbackNode('label',label),i=feedbackNode('input');i.type=type;i.value=value;i.required=true;
+ l.append(i);form.append(l);return i;
+}
+function settingsGrade(form,value=4){
+ const l=feedbackNode('label','Kelas saat ini'),s=feedbackNode('select');
+ for(let g=1;g<=12;g++){const o=feedbackNode('option','Kelas '+g+([4,5,9].includes(g)?'':' · bank soal menyusul'));o.value=String(g);s.append(o);}
+ s.value=String(value);l.append(s);form.append(l);return s;
+}
+function settingsButton(form,label,cls=''){
+ const b=feedbackNode('button',label,cls);b.type='submit';form.append(b);return b;
+}
+function settingsMessage(form){const msg=feedbackNode('p','','form-msg');msg.setAttribute('role','status');form.append(msg);return msg;}
+async function settingsRpc(name,args){
+ const {data,error}=await withDeadline(db.rpc(name,args),'pengaturan keluarga');
+ if(error)throw new Error('Perubahan belum tersimpan. Coba lagi.');return data;
+}
+async function accountOperation(body){
+ const {data,error}=await withDeadline(db.functions.invoke('manage-student-account',{body}),'akun anak',25000);
+ if(error){
+  let m='Permintaan belum terkonfirmasi. Muat ulang daftar anak sebelum mencoba lagi.';
+  try{const e=await error.context?.json();if(typeof e?.error==='string'&&e.error.length<200)m=e.error;}catch{}
+  throw new Error(m);
+ }
+ if(!data?.ok)throw new Error('Permintaan gagal. Coba lagi.');return data;
+}
+function bindSettingsForm(form,n,button,msg,work,onSuccess){
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(!familyView(n)||button.disabled)return;
+  button.disabled=true;msg.textContent='Menyimpan...';
+  try{await work();if(!familyView(n))return;msg.textContent='Tersimpan.';await onSuccess();}
+  catch(err){if(familyView(n))msg.textContent=err?.message?.startsWith('Timeout:')?'Permintaan belum terkonfirmasi. Muat ulang daftar sebelum mencoba lagi.':err?.message||'Gagal menyimpan.';}
+  finally{if(familyView(n))button.disabled=false;}
+ });
+}
+async function loadSettings(n,notice=''){
+ if(!familyView(n))return;const root=el('settings');root.hidden=false;root.replaceChildren();
+ const state=feedbackNode('p',notice||'Memuat pengaturan keluarga...','form-msg');state.setAttribute('role','status');root.append(state);
+ let data;
+ try{data=await settingsRpc('sinau_family_settings');}catch{if(familyView(n)){state.textContent='Gagal memuat pengaturan keluarga.';const retry=feedbackNode('button','Coba lagi','secondary');retry.type='button';retry.onclick=()=>loadSettings(n);root.append(retry);}return;}
+ if(!familyView(n))return;if(!Array.isArray(data?.children)){state.textContent='Data keluarga tidak tersedia.';return;}
+ state.textContent=notice;
+ const me=feedbackNode('div',undefined,'subcard'),meForm=feedbackNode('form');me.append(feedbackNode('h3','Profil saya'),meForm);
+ const name=settingsInput(meForm,'Nama panggilan','text',data.display_name);name.maxLength=60;name.autocomplete='nickname';
+ const saveMe=settingsButton(meForm,'Simpan nama panggilan'),meMsg=settingsMessage(meForm);
+ bindSettingsForm(meForm,n,saveMe,meMsg,async()=>{const r=await settingsRpc('sinau_set_display_name',{p_name:name.value.trim()});if(familyView(n)){currentProfile.display_name=r.display_name;el('greeting').textContent='Halo, '+r.display_name;}},()=>loadSettings(n,'Nama panggilan diperbarui.'));
+ root.append(me,feedbackNode('h3','Anak'),feedbackNode('p','Perubahan kelas berlaku untuk misi berikutnya setelah hari berjalan. Riwayat belajar tetap tersimpan.','muted'));
+ if(!data.children.length)root.append(feedbackNode('p','Belum ada profil anak.'));
+ for(const child of data.children){
+  const card=feedbackNode('details',undefined,'subcard');card.append(feedbackNode('summary',child.name+' · Kelas '+child.grade+(child.active?'':' · Nonaktif')));
+  card.append(feedbackNode('p',child.username?'Username: '+child.username:child.has_account?'Akun telah terhubung':'Akun belum dibuat','muted'));
+  const form=feedbackNode('form'),childName=settingsInput(form,'Nama panggilan anak','text',child.name);childName.maxLength=60;
+  const grade=settingsGrade(form,child.grade),save=settingsButton(form,'Simpan profil'),msg=settingsMessage(form);
+  bindSettingsForm(form,n,save,msg,()=>settingsRpc('sinau_edit_child',{p_student:child.id,p_name:childName.value.trim(),p_grade:Number(grade.value)}),()=>loadSettings(n,'Profil anak diperbarui.'));card.append(form);
+  if(child.active){
+   const reset=feedbackNode('details');reset.append(feedbackNode('summary',child.has_account?'Ganti password':'Buat akun belajar'));
+   const resetForm=feedbackNode('form');
+   let username=null;if(!child.has_account){username=settingsInput(resetForm,'Username','text');username.minLength=3;username.maxLength=24;username.autocomplete='off';username.setAttribute('autocapitalize','none');}
+   const pw=settingsInput(resetForm,'Password baru','password');pw.minLength=8;pw.maxLength=72;pw.autocomplete='new-password';
+   const pw2=settingsInput(resetForm,'Ulangi password baru','password');pw2.minLength=8;pw2.maxLength=72;pw2.autocomplete='new-password';
+   resetForm.append(feedbackNode('p','Minimal 8 karakter. Password lama tidak dapat dilihat.','muted'));
+   const resetBtn=settingsButton(resetForm,child.has_account?'Ganti password':'Buat akun'),resetMsg=settingsMessage(resetForm);
+   bindSettingsForm(resetForm,n,resetBtn,resetMsg,async()=>{if(pw.value!==pw2.value)throw new Error('Password tidak cocok.');const payload={action:child.has_account?'reset':'create',student_id:child.id,password:pw.value};if(username)payload.username=username.value.trim().toLowerCase();pw.value='';pw2.value='';await accountOperation(payload);},()=>loadSettings(n,child.has_account?'Password anak diperbarui.':'Akun anak berhasil dibuat.'));
+   reset.append(resetForm);card.append(reset);
+  }
+  const toggle=feedbackNode('button',child.active?'Nonaktifkan profil':'Aktifkan kembali',child.active?'danger':'secondary');toggle.type='button';const toggleMsg=feedbackNode('p','','form-msg');toggleMsg.setAttribute('role','status');
+  toggle.onclick=async()=>{if(!familyView(n)||toggle.disabled)return;if(child.active&&!confirm('Nonaktifkan profil ini? Anak tidak dapat mengakses latihan sampai diaktifkan kembali. Riwayat belajar tetap tersimpan.'))return;toggle.disabled=true;toggleMsg.textContent='Menyimpan...';try{await settingsRpc('sinau_set_child_active',{p_student:child.id,p_active:!child.active});if(familyView(n))await loadSettings(n,child.active?'Profil anak dinonaktifkan. Riwayat tetap tersimpan.':'Profil anak diaktifkan kembali.');}catch(err){if(familyView(n))toggleMsg.textContent=err.message||'Gagal menyimpan.';}finally{if(familyView(n))toggle.disabled=false;}};
+  card.append(toggle,toggleMsg);root.append(card);
+ }
+ const add=feedbackNode('details',undefined,'subcard');add.append(feedbackNode('summary','+ Tambah anak'));
+ const form=feedbackNode('form'),childName=settingsInput(form,'Nama panggilan anak','text');childName.maxLength=60;
+ const grade=settingsGrade(form,4),username=settingsInput(form,'Username belajar','text');username.minLength=3;username.maxLength=24;username.autocomplete='off';username.setAttribute('autocapitalize','none');
+ form.append(feedbackNode('p','Username harus unik di Sinau (3–24 karakter). Nama panggilan boleh sama.','muted'));
+ const pw=settingsInput(form,'Password baru','password');pw.minLength=8;pw.maxLength=72;pw.autocomplete='new-password';
+ const pw2=settingsInput(form,'Ulangi password baru','password');pw2.minLength=8;pw2.maxLength=72;pw2.autocomplete='new-password';
+ const btn=settingsButton(form,'Tambah anak dan buat akun'),msg=settingsMessage(form);
+ bindSettingsForm(form,n,btn,msg,async()=>{if(pw.value!==pw2.value)throw new Error('Password tidak cocok.');const u=username.value.trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(u))throw new Error('Username berisi 3–24 huruf, angka, titik, garis bawah, atau tanda hubung.');const payload={action:'add',display_name:childName.value.trim(),grade:Number(grade.value),username:u,password:pw.value};pw.value='';pw2.value='';await accountOperation(payload);},()=>loadSettings(n,'Anak dan akun belajar berhasil ditambahkan.'));
+ add.append(form);root.append(add);
+}
 // Register only after all functions and constants are initialized. Defer work outside the auth callback.
 let authEventReceived=false;
 db.auth.onAuthStateChange((_event,session)=>{
