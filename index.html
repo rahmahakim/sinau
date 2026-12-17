@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sinau</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#18352b;font:16px system-ui,sans-serif}main{max-width:640px;margin:8vh auto;padding:24px}section{background:white;border:1px solid #dce6df;border-radius:20px;padding:28px;margin:16px 0}h1{font-size:48px;letter-spacing:-3px;margin:0}h2{margin-top:0}label{display:block;margin:16px 0 6px}input,button{font:inherit;width:100%;padding:13px;border-radius:10px;border:1px solid #aabdb2}button{background:#205e48;color:white;cursor:pointer;margin-top:12px}button.secondary{background:white;color:#205e48}button:disabled{opacity:.6}small,p{line-height:1.6}#status{white-space:pre-wrap;color:#805020}article{padding:14px 0;border-bottom:1px solid #dce6df}[hidden]{display:none!important}fieldset{min-width:0;margin:0}fieldset label{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dce6df;border-radius:10px;cursor:pointer}fieldset label:has(input:checked){background:#e5f2e9;border-color:#205e48}fieldset input{flex-shrink:0;accent-color:#205e48}button{min-height:48px}button:focus-visible,input:focus-visible{outline:3px solid #659c80;outline-offset:2px}legend{font-weight:600;overflow-wrap:anywhere} @media(max-width:600px){main{margin:0 auto;padding:16px}section{padding:18px;border-radius:16px}h1{font-size:40px}} .subcard{background:#fff;border:1px solid #dce6df;border-radius:16px;padding:16px;margin:12px 0}.subcard h3,.subcard h4{margin:0 0 8px}.chart-scroll{overflow-x:auto}.chart-scroll svg{display:block;max-width:none} .feedback-box{margin:10px 0 4px;padding:10px 12px;background:#f7faf8;border:1px solid #dce6df;border-radius:10px;font-size:14px}.feedback-box summary{cursor:pointer;color:#205e48;font-weight:600;min-height:32px;padding:6px 0}.feedback-box select,.feedback-box textarea,#feedback select,#feedback textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #aabdb2;border-radius:8px;background:white;color:#18352b}.feedback-box textarea,#feedback textarea{resize:vertical;margin-top:8px}.feedback-box button{font-size:14px}.feedback-meta{color:#52665b;font-size:13px}.feedback-prompt{white-space:pre-wrap;overflow-wrap:anywhere}.feedback-actions{display:flex;gap:8px;flex-wrap:wrap}.feedback-actions button{flex:1;min-width:120px;font-size:14px}#feedback article{padding:12px;margin:10px 0;border:1px solid #dce6df;border-radius:12px}.feedback-message{font-size:13px;color:#52665b;min-height:18px} .draft-panel{position:sticky;top:0;z-index:2;background:#f7faf8;border:1px solid #dce6df;border-radius:12px;padding:10px 12px;margin-bottom:12px}.draft-panel progress{display:block;width:100%;height:9px;margin:8px 0;accent-color:#205e48}.draft-indicator{font-size:13px;margin:0;color:#52665b}.draft-panel button{font-size:13px;min-height:36px;padding:8px;margin-top:6px}</style></head><body><main><h1>sinau.</h1><p>Belajar sedikit, bertumbuh setiap hari.</p><p id="status" role="status" aria-live="polite">Memuat...</p><button id="retry-session" class="secondary" type="button" hidden onclick="location.reload()">Coba muat ulang</button><section id="login" hidden><h2>Selamat datang!</h2><form id="student"><label for="username">Username</label><input id="username" autocomplete="username" required pattern="[A-Za-z0-9._\-]+"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button>Mulai belajar</button></form><button id="google" class="secondary">Masuk sebagai orang tua dengan Google</button></section><section id="dashboard" hidden><h2 id="greeting"></h2><p id="role"></p><div id="progress"></div><button id="start" hidden>Mulai / lanjutkan misi hari ini</button><div id="quiz"></div><div id="feedback" hidden></div><button id="logout" class="secondary">Keluar</button></section><small>Sinau v1.3 · Learning Edition</small></main><script>setTimeout(()=>{const s=document.getElementById('status');if(s.textContent==='Memuat...'){s.textContent='Sinau belum berhasil dimuat. Periksa koneksi atau coba lagi.';document.getElementById('retry-session').hidden=false;}},18000);</script><script type="module">
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#18352b;font:16px system-ui,sans-serif}main{max-width:640px;margin:8vh auto;padding:24px}section{background:white;border:1px solid #dce6df;border-radius:20px;padding:28px;margin:16px 0}h1{font-size:48px;letter-spacing:-3px;margin:0}h2{margin-top:0}label{display:block;margin:16px 0 6px}input,button{font:inherit;width:100%;padding:13px;border-radius:10px;border:1px solid #aabdb2}button{background:#205e48;color:white;cursor:pointer;margin-top:12px}button.secondary{background:white;color:#205e48}button:disabled{opacity:.6}small,p{line-height:1.6}#status{white-space:pre-wrap;color:#805020}article{padding:14px 0;border-bottom:1px solid #dce6df}[hidden]{display:none!important}fieldset{min-width:0;margin:0}fieldset label{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dce6df;border-radius:10px;cursor:pointer}fieldset label:has(input:checked){background:#e5f2e9;border-color:#205e48}fieldset input{flex-shrink:0;accent-color:#205e48}button{min-height:48px}button:focus-visible,input:focus-visible{outline:3px solid #659c80;outline-offset:2px}legend{font-weight:600;overflow-wrap:anywhere} @media(max-width:600px){main{margin:0 auto;padding:16px}section{padding:18px;border-radius:16px}h1{font-size:40px}} .subcard{background:#fff;border:1px solid #dce6df;border-radius:16px;padding:16px;margin:12px 0}.subcard h3,.subcard h4{margin:0 0 8px}.chart-scroll{overflow-x:auto}.chart-scroll svg{display:block;max-width:none} .feedback-box{margin:10px 0 4px;padding:10px 12px;background:#f7faf8;border:1px solid #dce6df;border-radius:10px;font-size:14px}.feedback-box summary{cursor:pointer;color:#205e48;font-weight:600;min-height:32px;padding:6px 0}.feedback-box select,.feedback-box textarea,#feedback select,#feedback textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #aabdb2;border-radius:8px;background:white;color:#18352b}.feedback-box textarea,#feedback textarea{resize:vertical;margin-top:8px}.feedback-box button{font-size:14px}.feedback-meta{color:#52665b;font-size:13px}.feedback-prompt{white-space:pre-wrap;overflow-wrap:anywhere}.feedback-actions{display:flex;gap:8px;flex-wrap:wrap}.feedback-actions button{flex:1;min-width:120px;font-size:14px}#feedback article{padding:12px;margin:10px 0;border:1px solid #dce6df;border-radius:12px}.feedback-message{font-size:13px;color:#52665b;min-height:18px} .draft-panel{position:sticky;top:0;z-index:2;background:#f7faf8;border:1px solid #dce6df;border-radius:12px;padding:10px 12px;margin-bottom:12px}.draft-panel progress{display:block;width:100%;height:9px;margin:8px 0;accent-color:#205e48}.draft-indicator{font-size:13px;margin:0;color:#52665b}.draft-panel button{font-size:13px;min-height:36px;padding:8px;margin-top:6px} #role-switch{display:flex;gap:8px;margin:0 0 16px}#role-switch button{flex:1;margin-top:0;font-size:14px}#role-switch button[aria-pressed=true]{background:#205e48;color:white}#role-switch button[aria-pressed=false]{background:white;color:#205e48}</style></head><body><main><h1>sinau.</h1><p>Belajar sedikit, bertumbuh setiap hari.</p><p id="status" role="status" aria-live="polite">Memuat...</p><button id="retry-session" class="secondary" type="button" hidden onclick="location.reload()">Coba muat ulang</button><section id="login" hidden><h2>Selamat datang!</h2><form id="student"><label for="username">Username</label><input id="username" autocomplete="username" required pattern="[A-Za-z0-9._\-]+"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button>Mulai belajar</button></form><button id="google" class="secondary">Masuk dengan Google · Orang tua / admin</button></section><section id="dashboard" hidden><h2 id="greeting"></h2><p id="role"></p><nav id="role-switch" aria-label="Pilih dashboard" hidden><button id="parent-view" class="secondary" type="button" aria-pressed="true">Orang tua</button><button id="admin-view" class="secondary" type="button" aria-pressed="false">Admin aplikasi</button></nav><div id="progress"></div><button id="start" hidden>Mulai / lanjutkan misi hari ini</button><div id="quiz"></div><div id="feedback" hidden></div><button id="logout" class="secondary">Keluar</button></section><small>Sinau v1.4 · Learning Edition</small></main><script>setTimeout(()=>{const s=document.getElementById('status');if(s.textContent==='Memuat...'){s.textContent='Sinau belum berhasil dimuat. Periksa koneksi atau coba lagi.';document.getElementById('retry-session').hidden=false;}},18000);</script><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm';
 const db=createClient('https://lkejrvuenrsvjrmfzozk.supabase.co','sb_publishable_so0ItMe7sm9o28q83b-ozg_rciQZXrG');
 const el=id=>document.getElementById(id);
@@ -9,12 +9,23 @@ const withDeadline=async(task,label,ms=15000)=>{
  try{return await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Timeout: '+label)),ms);})]);}
  finally{clearTimeout(timer);}
 };
-let seq=0,currentUser=undefined,active=null,viewState='loading';
+let seq=0,currentUser=undefined,active=null,viewState='loading',currentProfile=null,canAdmin=false,currentView=null;
+async function switchDashboard(mode){
+ if(!currentUser||!canAdmin||currentProfile?.role!=='parent'||!['parent','admin'].includes(mode)||mode===currentView)return;
+ currentView=mode;const n=++seq;viewState='loading';
+ el('parent-view').setAttribute('aria-pressed',String(mode==='parent'));el('admin-view').setAttribute('aria-pressed',String(mode==='admin'));
+ el('progress').replaceChildren();el('progress').hidden=mode==='admin';el('quiz').replaceChildren();el('feedback').replaceChildren();el('feedback').hidden=true;el('start').hidden=true;
+ el('role').textContent=mode==='admin'?'Admin aplikasi · Kualitas soal':'Dashboard orang tua';status('Memuat dashboard...');
+ try{if(mode==='admin')await loadFeedback(n);else await loadProgress('parent',n);if(n!==seq)return;viewState='ready';status('');}
+ catch{if(n===seq){viewState='error';status('Gagal memuat dashboard. Coba lagi.',true);}}
+}
+el('parent-view').onclick=()=>switchDashboard('parent');el('admin-view').onclick=()=>switchDashboard('admin');
 async function render(session){
  const uid=session?.user?.id??null;
  // Repeated auth events from focus/token refresh must not clear an active quiz.
  if(currentUser===uid&&(viewState!=='error'||active))return;
- currentUser=uid;active=null;viewState='loading';const n=++seq;
+ currentUser=uid;active=null;currentProfile=null;canAdmin=false;currentView=null;viewState='loading';const n=++seq;
+ el('role-switch').hidden=true;el('progress').hidden=false;el('parent-view').setAttribute('aria-pressed','true');el('admin-view').setAttribute('aria-pressed','false');
  el('start').disabled=false;el('start').textContent='Mulai / lanjutkan misi hari ini';el('start').hidden=true;
  el('quiz').replaceChildren();el('feedback').replaceChildren();el('feedback').hidden=true;
  el('login').hidden=!!session;el('dashboard').hidden=!session;el('progress').replaceChildren();
@@ -24,13 +35,24 @@ async function render(session){
  try{
   const {data:p,error}=await withDeadline(db.from('profiles').select('display_name,role').eq('id',uid).maybeSingle(),'profil');
   if(n!==seq)return;if(error)throw error;
-  if(!p){viewState='ready';el('greeting').textContent='Akses belum diberikan';status('Akun belum diotorisasi. Hubungi orang tua atau administrator.');return;}
-  el('greeting').textContent='Halo, '+p.display_name;el('role').textContent=p.role==='parent'?'Dashboard orang tua':'Dashboard belajar';
+  currentProfile=p||null;
+  // Family membership and application QA privileges are independent. Students never need the QA request.
+  let roleCheckFailed=false;
+  if(p?.role!=='student'){
+   try{const {data:allowed,error:roleError}=await withDeadline(db.rpc('sinau_is_admin'),'izin admin');if(roleError||typeof allowed!=='boolean')throw roleError||new Error('Invalid admin response');if(n!==seq)return;canAdmin=allowed;}
+   catch{if(n!==seq)return;if(!p)throw new Error('Admin role check failed');roleCheckFailed=true;}
+  }
+  if(!p&&!canAdmin){viewState='ready';el('greeting').textContent='Akses belum diberikan';status('Akun belum diotorisasi. Hubungi orang tua atau administrator.');return;}
+  el('greeting').textContent=p?'Halo, '+p.display_name:'Halo, Administrator';
+  currentView=p?.role==='student'?'student':p?.role==='parent'?'parent':'admin';
+  el('role').textContent=currentView==='parent'?'Dashboard orang tua':currentView==='student'?'Dashboard belajar':'Admin aplikasi · Kualitas soal';
+  el('role-switch').hidden=!(canAdmin&&p?.role==='parent');
   status('Memuat dashboard...');
-  await loadProgress(p.role,n);
+  if(currentView==='admin'){el('progress').hidden=true;await loadFeedback(n);}
+  else await loadProgress(p.role,n);
   if(n!==seq)return;
-  el('start').hidden=p.role!=='student';
-  if(p.role==='parent')await loadFeedback(n);
+  el('start').hidden=currentView!=='student';
+  if(roleCheckFailed){viewState='ready';status('Dashboard keluarga siap. Izin admin belum berhasil diperiksa; muat ulang jika diperlukan.',true);return;}
   if(n!==seq)return;viewState='ready';status('');
  }catch(err){
   if(n!==seq)return;viewState='error';
@@ -228,7 +250,7 @@ function questionFeedback(itemId,n){
  box.append(feedbackNode('summary','Ada masalah dengan soal ini?'));
  const reason=feedbackNode('select');reason.setAttribute('aria-label','Alasan laporan');
  for(const [value,label] of Object.entries(feedbackReasons)){const o=feedbackNode('option',label);o.value=value;reason.append(o);}
- const note=feedbackNode('textarea');note.rows=2;note.maxLength=500;note.placeholder='Ceritakan masalahnya (opsional)';note.setAttribute('aria-label','Catatan soal');
+ const note=feedbackNode('textarea');note.rows=2;note.maxLength=500;note.placeholder='Ceritakan masalahnya tanpa nama atau data pribadi (opsional)';note.setAttribute('aria-label','Catatan soal');
  const send=feedbackNode('button','Kirim feedback','secondary');send.type='button';
  const msg=feedbackNode('p','','feedback-message');msg.setAttribute('role','status');
  box.append(reason,note,send,msg);
@@ -240,9 +262,9 @@ function questionFeedback(itemId,n){
  return box;
 }
 async function loadFeedback(n,filter='active'){
- const root=el('feedback');if(n!==seq)return;root.hidden=false;
+ const root=el('feedback');if(n!==seq||currentView!=='admin'||!canAdmin)return;root.hidden=false;
  const panel=feedbackNode('div',undefined,'subcard');root.replaceChildren(panel);
- panel.append(feedbackNode('h3','Feedback soal'),feedbackNode('p','Laporan anak tentang redaksi, informasi, atau jawaban soal. Peninjauan tidak mengubah nilai.'));
+ panel.append(feedbackNode('h3','Review kualitas soal'),feedbackNode('p','Laporan soal dari seluruh keluarga. Identitas siswa tidak ditampilkan. Peninjauan tidak mengubah nilai.'));
  const reload=feedbackNode('button','Muat ulang feedback','secondary');reload.type='button';reload.onclick=()=>loadFeedback(n,filter);panel.append(reload);
  const msg=feedbackNode('p','Memuat feedback...','feedback-message');msg.setAttribute('role','status');panel.append(msg);
  let data;try{const res=await withDeadline(db.rpc('sinau_feedback_inbox'),'feedback');if(res.error)throw res.error;data=res.data;}catch{if(n===seq)msg.textContent='Gagal memuat feedback. Coba muat ulang.';return;}
@@ -256,11 +278,11 @@ async function loadFeedback(n,filter='active'){
  list.replaceChildren();const shown=data.filter(x=>sel.value==='all'||(sel.value==='active'?x.status!=='resolved':x.status===sel.value));
  if(!shown.length){list.append(feedbackNode('p','Tidak ada feedback pada filter ini.'));return;}
  for(const f of shown){
- const a=feedbackNode('article');a.append(feedbackNode('strong',f.student+' · Kelas '+f.grade+' · '+(feedbackStatuses[f.status]||f.status)),feedbackNode('p',f.learning_date+' · Percobaan '+f.attempt_no+' · Versi '+f.version,'feedback-meta'),feedbackNode('p',feedbackReasons[f.reason]||f.reason));
+ const a=feedbackNode('article');a.append(feedbackNode('strong','Kelas '+f.grade+' · '+(f.subject||'')+' · '+(feedbackStatuses[f.status]||f.status)),feedbackNode('p',(f.competency||'')+' · Versi '+f.version,'feedback-meta'),feedbackNode('p',feedbackReasons[f.reason]||f.reason));
  if(f.note)a.append(feedbackNode('p','Catatan anak: '+f.note,'feedback-prompt'));
  const detail=feedbackNode('details');detail.append(feedbackNode('summary','Lihat soal yang dilaporkan'),feedbackNode('p',f.prompt,'feedback-prompt'));
- const opts=feedbackNode('ol');opts.type='A';for(const opt of f.options||[])opts.append(feedbackNode('li',opt,'feedback-prompt'));detail.append(opts,feedbackNode('p','Question ID: '+f.question_id,'feedback-meta'));a.append(detail);
- const note=feedbackNode('textarea');note.rows=2;note.maxLength=500;note.value=f.parent_note||'';note.placeholder='Catatan orang tua (opsional)';note.setAttribute('aria-label','Catatan orang tua');a.append(note);
+ const opts=feedbackNode('ol');opts.type='A';for(const opt of f.options||[])opts.append(feedbackNode('li',opt,'feedback-prompt'));detail.append(opts);if(Number.isInteger(f.correct_answer)&&f.correct_answer>=0&&f.correct_answer<(f.options||[]).length){detail.append(feedbackNode('p','Kunci tercatat: '+String.fromCharCode(65+f.correct_answer)+'. '+f.options[f.correct_answer],'feedback-prompt'));}else{detail.append(feedbackNode('p','Kunci belum tersedia.','feedback-meta'));}if(f.explanation)detail.append(feedbackNode('p','Pembahasan: '+f.explanation,'feedback-prompt'));detail.append(feedbackNode('p','Question ID: '+f.question_id,'feedback-meta'));a.append(detail);
+ const note=feedbackNode('textarea');note.rows=2;note.maxLength=500;note.value=f.review_note||'';note.placeholder='Catatan review admin (opsional)';note.setAttribute('aria-label','Catatan review admin');a.append(note);
  const actions=feedbackNode('div',undefined,'feedback-actions'),state=feedbackNode('p','','feedback-message');state.setAttribute('role','status');
  const choices=f.status==='open'?[['reviewed','Tandai ditinjau'],['resolved','Tandai selesai']]:f.status==='reviewed'?[['resolved','Tandai selesai'],['open','Buka kembali']]:[['open','Buka kembali']];
  for(const [next,label] of choices){const b=feedbackNode('button',label,next==='open'?'secondary':'');b.type='button';b.onclick=async()=>{if(n!==seq)return;for(const x of actions.querySelectorAll('button'))x.disabled=true;state.textContent='Menyimpan...';try{const {error}=await db.rpc('sinau_review_feedback',{p_feedback:f.id,p_status:next,p_note:note.value.trim()});if(error)throw error;if(n===seq)await loadFeedback(n,sel.value);}catch{if(n===seq){state.textContent='Belum tersimpan. Coba lagi.';for(const x of actions.querySelectorAll('button'))x.disabled=false;}}};actions.append(b);}
