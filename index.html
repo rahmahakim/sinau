@@ -377,7 +377,7 @@ async function loadSettings(n,notice=''){
  const pw2=settingsInput(form,'Ulangi password baru','password');pw2.minLength=8;pw2.maxLength=72;pw2.autocomplete='new-password';
  const btn=settingsButton(form,'Tambah anak dan buat akun'),msg=settingsMessage(form);
  bindSettingsForm(form,n,btn,msg,async()=>{if(pw.value!==pw2.value)throw new Error('Password tidak cocok.');const u=username.value.trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(u))throw new Error('Username berisi 3–24 huruf, angka, titik, garis bawah, atau tanda hubung.');const payload={action:'add',display_name:childName.value.trim(),grade:Number(grade.value),username:u,password:pw.value};pw.value='';pw2.value='';await accountOperation(payload);},()=>loadSettings(n,'Anak dan akun belajar berhasil ditambahkan.'));
- add.append(form);if(!data.children.length)add.open=true;root.append(add);const invitations=feedbackNode('div',undefined,'subcard');root.append(invitations);void renderInvitePanel(invitations,n,'join_family');void renderDeletionPanel(root,n,false);
+ add.append(form);if(!data.children.length)add.open=true;root.append(add);const invitations=feedbackNode('div',undefined,'subcard');root.append(invitations);void renderInvitePanel(invitations,n,'join_family',data.parents);void renderDeletionPanel(root,n,false);
 }
 
 const adminView=n=>n===seq&&currentView==='admin'&&canAdmin;
@@ -405,12 +405,25 @@ function showOnboarding(n,email){
  });root.append(form);
 }
 const inviteLabels={pending:'Menunggu',used:'Digunakan',revoked:'Dicabut',expired:'Kedaluwarsa'};
-async function renderInvitePanel(root,n,kind){
+async function renderInvitePanel(root,n,kind,parents){
  const allowed=()=>kind==='new_family'?adminView(n):familyView(n);if(!allowed())return;
- root.replaceChildren(feedbackNode('h3',kind==='new_family'?'Undangan keluarga baru':'Undang orang tua / pasangan'),feedbackNode('p',kind==='new_family'?'Buat kode sekali pakai untuk email Google calon orang tua.':'Penerima akan mendapat akses penuh untuk mengelola dan memantau anak dalam keluarga ini. Undang hanya orang tua/wali yang berwenang.','muted'));
+ root.replaceChildren(feedbackNode('h3',kind==='new_family'?'Undangan keluarga baru':'Undang orang tua / pasangan'));
+ if(kind==='join_family'){
+  const roster=feedbackNode('div',undefined,'invite-list');
+  roster.append(feedbackNode('h4','Orang tua terdaftar'));
+  if(!Array.isArray(parents)||!parents.length){roster.append(feedbackNode('p','Daftar orang tua belum tersedia. Muat ulang pengaturan keluarga.','muted'));}
+  else for(const parent of parents){
+   const row=feedbackNode('article'),name=feedbackNode('strong',(parent.name||'Orang tua')+(parent.is_self?' (Anda)':''));
+   const account=feedbackNode('p',parent.email||'Email tidak tersedia','muted');
+   account.style.overflowWrap='anywhere';name.style.overflowWrap='anywhere';account.style.margin='4px 0';
+   row.append(name,account,feedbackNode('small','Terdaftar','muted'));roster.append(row);
+  }
+  root.append(roster);
+ }
+ root.append(feedbackNode('p',kind==='new_family'?'Buat kode sekali pakai untuk email Google calon orang tua.':'Penerima akan mendapat akses penuh untuk mengelola dan memantau anak dalam keluarga ini. Undang hanya orang tua/wali yang berwenang.','muted'));
  const form=feedbackNode('form'),email=settingsInput(form,'Email Google penerima','email');email.maxLength=254;email.autocomplete='off';
  const days=settingsInput(form,'Masa berlaku (hari)','number','7');days.min=1;days.max=30;days.step=1;
- const create=settingsButton(form,'Buat kode undangan'),msg=settingsMessage(form),out=feedbackNode('div'),list=feedbackNode('div',undefined,'invite-list');root.append(form,out,list);
+ const create=settingsButton(form,'Buat kode undangan'),msg=settingsMessage(form),out=feedbackNode('div'),list=feedbackNode('div',undefined,'invite-list');root.append(form,out);if(kind==='join_family')root.append(feedbackNode('h4','Riwayat undangan'));root.append(list);
  const refresh=async()=>{
   try{const data=await onboardingRpc('sinau_list_invites',{p_kind:kind});if(!allowed())return;list.replaceChildren();
    if(!Array.isArray(data)||!data.length){list.append(feedbackNode('p','Belum ada undangan.','muted'));return;}
